@@ -1,0 +1,61 @@
+Valentina Parada Diaz
+
+USER CLIENTE: juanperez@gmail.com
+CONTRA CLIENTE: password
+
+USER ADMIN: admin@salon.com
+CONTRA ADMIN: haechan
+
+1. Configuración del proyecto
+Primero, se agrega la dependencia de Spring Security al proyecto, generalmente en el pom.xml si se usa Maven:
+
+<dependency>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-security</artifactId>
+</dependency>
+
+Esto permite integrar todas las funcionalidades básicas de seguridad, como autenticación y autorización.
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+2. Creación de la clase de configuración de seguridad
+Se crea una clase que extiende WebSecurityConfigurerAdapter o se utiliza la nueva forma con SecurityFilterChain (Spring Boot 3+), para definir las reglas de acceso y la autenticación.
+
+- Definir acceso a rutas: se especifica qué URLs requieren autenticación y cuáles son públicas.
+- Configurar login y logout: se indica la página de inicio de sesión y la redirección después de autenticarse o cerrar sesión.
+- Configurar CSRF y CORS: si se requiere para APIs REST.
+
+Ejemplo conceptual:
+/admin/** solo accesible por roles ADMIN.
+/user/** accesible por USER o ADMIN.
+/login y /register accesibles para todos.
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+3. Gestión de usuarios y roles
+
+- Se define cómo Spring Security obtiene los usuarios:
+- Usuarios en memoria: para pruebas rápidas, se definen usuarios y roles directamente en la configuración.
+- Usuarios en base de datos: se crea una entidad User y Role y un UserDetailsService que carga los usuarios desde la base de datos.
+- Spring Security utiliza la interfaz UserDetails para representar al usuario y GrantedAuthority para los roles o permisos.
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+4. Codificación de contraseñas
+
+Para seguridad, las contraseñas no se guardan en texto plano. Se usa BCryptPasswordEncoder:
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+5. Autenticación y autorización
+
+Autenticación: Spring Security valida que el usuario exista y que la contraseña sea correcta.
+
+Autorización: verifica que el usuario tenga los permisos necesarios para acceder a una ruta o recurso específico, según su rol.
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+6. Integración con controladores
+
+En los controladores de Spring, se pueden usar anotaciones para reforzar la seguridad:
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Resumen conceptual
+
+- El desarrollo de una solución con Spring Security sigue esta lógica:
+- Configurar dependencias y seguridad básica.
+- Definir reglas de acceso y páginas públicas/privadas.
+- Implementar la gestión de usuarios y roles, normalmente desde la base de datos.
+- Codificar contraseñas con BCrypt para protegerlas.
+- Habilitar autenticación y autorización según roles.
+- Usar anotaciones en los controladores para seguridad adicional.
+- Personalizar manejo de sesiones, login y logout.
